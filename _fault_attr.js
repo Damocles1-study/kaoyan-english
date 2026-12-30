@@ -4,15 +4,17 @@
         勾选的标签按「页面 → 题号」存 localStorage(en_attr_v1)，英语 index 的「错因分布」卡跨篇聚合。
    错因分类贴合阅读实战（对应套路库_阅读.html 的五大干扰项 + 阅读特有失误）。 */
 (function(){
-  const LS='en_attr_v1';
+  const demo=document.documentElement.hasAttribute('data-reading-demo');
+  const LS=demo?'eng_demo_tags_v1':'en_attr_v1';
+  function storeForPage(){return demo?sessionStorage:localStorage;}
   /* 阅读页与完形页失误类型不同：页面里出现完形空格(.bk)就切到完形那套标签。
      两套标签同存一个 localStorage，index 的「错因分布」照常聚合。 */
   const TAGS_READ=['没定位到/定位错','同义替换没认出','被原词复现骗','过度推断（推两步）','混淆作者/人物','生词卡住','时间不够/蒙的'];
   const TAGS_CLOZE=['逻辑关系没看出','固定搭配不会','近义词分不清','词性/成分没先定','没往后读（复现没抓）','并列/对比方向填反','生词卡住','蒙的'];
   const TAGS=document.querySelector('.bk')?TAGS_CLOZE:TAGS_READ;
   const key=(function(){try{return decodeURIComponent((location.pathname.split('/').pop()||'page').replace(/\.html$/,''));}catch(e){return 'page';}})();
-  function load(){try{return JSON.parse(localStorage.getItem(LS))||{};}catch(e){return {};}}
-  function save(o){try{localStorage.setItem(LS,JSON.stringify(o));}catch(e){}}
+  function load(){try{return JSON.parse(storeForPage().getItem(LS))||{};}catch(e){return {};}}
+  function save(o){try{storeForPage().setItem(LS,JSON.stringify(o));}catch(e){}}
   function toggle(qid,tag){
     const o=load(); const pg=o[key]||{}; const arr=pg[qid]||[];
     const i=arr.indexOf(tag); if(i>=0)arr.splice(i,1); else arr.push(tag);
@@ -36,10 +38,13 @@
     const row=document.createElement('div'); row.className='fattr';
     row.innerHTML='<span class="fa-lab">🏷 这题错在哪？标一下（进「错因分布」，答对可不标）</span>'+
       TAGS.map(t=>'<button class="fa-tag'+(sel.indexOf(t)>=0?' on':'')+'" data-t="'+t+'">'+t+'</button>').join('');
+    if(demo)row.querySelector('.fa-lab').textContent='哪一步让你犹豫了？可多选，标签只计入本篇演示。';
     q.appendChild(row);
+    if(demo)row.querySelectorAll('.fa-tag').forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('on'))));
     if(sel.length)q.classList.add('tagged');
     row.querySelectorAll('.fa-tag').forEach(b=>b.addEventListener('click',function(){
       const on=toggle(qid,b.dataset.t); b.classList.toggle('on',on);
+      if(demo)b.setAttribute('aria-pressed',String(on));
       const has=((load()[key]||{})[qid]||[]).length>0; q.classList.toggle('tagged',has);
     }));
   });
