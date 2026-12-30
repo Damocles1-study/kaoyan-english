@@ -4,9 +4,16 @@
 
 我备考时用这套网页重读真题，重点记录自己为什么选错。借助 AI 持续维护后，单篇解析、错因统计和词汇卡可以串起来用。
 
+[![试做 2024 年阅读第三篇第 31 题，选完 B 再点 enthusiastic。解析和查词卡可以同时看。](./docs-preview/screen.jpg)](https://damocles1-study.github.io/kaoyan-english/新版/2024_T3_艺术家反击AI文生图.html#q31)
+
+*页面截图 · 试做 2024 年阅读第三篇第 31 题，选完 B 再点 enthusiastic。解析和查词卡可以同时看。 点击图片进入页面。*
+
+<details>
+<summary>展开图解</summary>
+
 [![第 31 题的主语线索，谁在使用工具，谁的画风被模仿](./docs-preview/guide.svg)](https://damocles1-study.github.io/kaoyan-english/新版/2024_T3_艺术家反击AI文生图.html#q31)
 
-*点图试做这道阅读题。图为操作示意。*
+</details>
 
 **一个画家的风格在 AI 绘图工具里很流行，能推出他本人热衷于使用这种工具吗？**
 
